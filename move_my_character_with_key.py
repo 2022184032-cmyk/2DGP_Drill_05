@@ -1,15 +1,3 @@
-#상하좌우 방향키이를 이용해서 캐릭터를 상하좌우로 이동.
-#IDLE 애니메이션 있어야 함.
-#배경 : TUK_GROUND.png 사용
-#화면 경계면에 다다르면 더 이상 진행하지 않음.
-#소스코드 이름은 move_my_character_with_key.py
-
-#주의사항  : 깃커밋로그 충분히, 적절하게 진행해야함. (그렇지 않을 경우 0점)
-#채점기준: 상하좌우 이동 (1점)
-#              IDLE 애니메이션 (1점)
-
-#            화면경계면 벗어나지 않음 (1점)
-
 from pico2d import *
 
 open_canvas()
@@ -24,6 +12,8 @@ frame_h = animation.h // frame_rows
 x,y = 400,300
 running = True
 dir_x, dir_y = 0,0
+frame = 0
+last_dir = 1
 
 def handle_events():
     global running, dir_x, dir_y
@@ -56,7 +46,15 @@ while running:
 
     clear_canvas()
     ground.draw(400,300)
-    animation.clip_draw(frame_w * 0, frame_h * 0, frame_w, frame_h, x, y)
+    if dir_x > 0:
+        row = 1
+    elif dir_x < 0:
+        row = 0
+    elif dir_y != 0:
+        row = 1 if last_dir == 1 else 0
+    else:
+        row = 3 if last_dir == 1 else 2
+    animation.clip_draw(frame_w * frame, frame_h * row, frame_w, frame_h, x, y)
     update_canvas()
     handle_events()
     x += dir_x * 5
@@ -71,6 +69,8 @@ while running:
         y = half_h
     if y > 600 - half_h:
         y = 600 - half_h
+
+    frame = (frame + 1) % 8
 
     delay(0.05)
 
