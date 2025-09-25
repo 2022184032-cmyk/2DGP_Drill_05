@@ -20,8 +20,8 @@ for x in range(0, 800, 5):
 
     clear_canvas()
     ground.draw(400,300)
+    character.draw(400,300)
     update_canvas()
-
-
+    delay(0.05)
 
 close_canvas()
