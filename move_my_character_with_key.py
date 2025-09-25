@@ -59,6 +59,8 @@ while running:
     animation.clip_draw(frame_w * 0, frame_h * 0, frame_w, frame_h, x, y)
     update_canvas()
     handle_events()
+    x += dir_x * 5
+    y += dir_y * 5
     delay(0.05)
 
 close_canvas()
