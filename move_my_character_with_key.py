@@ -61,6 +61,17 @@ while running:
     handle_events()
     x += dir_x * 5
     y += dir_y * 5
+
+    half_w, half_h = frame_w // 2, frame_h // 2
+    if x < half_w:
+        x = half_w
+    if x > 800 - half_w:
+        x = 800 - half_w
+    if y < half_h:
+        y = half_h
+    if y > 600 - half_h:
+        y = 600 - half_h
+
     delay(0.05)
 
 close_canvas()
