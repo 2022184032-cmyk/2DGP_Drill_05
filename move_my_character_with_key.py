@@ -22,13 +22,43 @@ frame_w = animation.w // frame_cols
 frame_h = animation.h // frame_rows
 
 x,y = 400,300
+running = True
+dir_x, dir_y = 0,0
 
-for x in range(0, 800, 5):
+def handle_events():
+    global running, dir_x, dir_y
+    events = get_events()
+    for event in events:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN:
+            if event.key == SDLK_ESCAPE:
+                running = False
+            elif event.key == SDLK_RIGHT:
+                dir_x += 1
+            elif event.key == SDLK_LEFT:
+                dir_x -= 1
+            elif event.key == SDLK_UP:
+                dir_y += 1
+            elif event.key == SDLK_DOWN:
+                dir_y -= 1
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_RIGHT:
+                dir_x -= 1
+            elif event.key == SDLK_LEFT:
+                dir_x += 1
+            elif event.key == SDLK_UP:
+                dir_y -= 1
+            elif event.key == SDLK_DOWN:
+                dir_y += 1
+
+while running:
 
     clear_canvas()
     ground.draw(400,300)
     animation.clip_draw(frame_w * 0, frame_h * 0, frame_w, frame_h, x, y)
     update_canvas()
+    handle_events()
     delay(0.05)
 
 close_canvas()
