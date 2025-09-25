@@ -14,13 +14,20 @@ from pico2d import *
 
 open_canvas()
 ground = load_image('TUK_GROUND.png')
-character = load_image('character.png')
+animation = load_image('animation_sheet.png')
+
+frame_cols = 8
+frame_rows = 4
+frame_w = animation.w // frame_cols
+frame_h = animation.h // frame_rows
+
+x,y = 400,300
 
 for x in range(0, 800, 5):
 
     clear_canvas()
     ground.draw(400,300)
-    character.draw(400,300)
+    animation.clip_draw(frame_w * 0, frame_h * 0, frame_w, frame_h, x, y)
     update_canvas()
     delay(0.05)
 
